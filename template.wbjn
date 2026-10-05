@@ -1,0 +1,47 @@
+# encoding: utf-8
+# Release 18.2
+SetScriptVersion(Version="18.2.109")
+
+# 1. Open the manually configured template project
+# Provide the absolute path to where you saved your baseline template
+Open(FilePath="C:/Users/student/Desktop/ML_Pro/3.wbpj")
+
+# 2. Access the existing Fluid Flow (Fluent) system
+system1 = GetSystem(Name="FFF") 
+geometry1 = system1.GetContainer(ComponentName="Geometry")
+
+# 3. Swap the geometry using the placeholder tag
+# Your Python master script will dynamically replace this tag with the actual wing.step path
+geometry1.SetFile(FilePath="<<INPUT_STEP_PATH>>")
+
+# 4. Trigger the Meshing Update
+# This forces the mesher to re-identify the flush root (symmetry) and the cavity walls
+# and automatically reapplies your curvature sizing and boundary layer inflation constraints
+meshComponent1 = system1.GetComponent(Name="Mesh")
+meshComponent1.Update(AllDependencies=True)
+
+# 5. Access the Fluent Setup module to pass TUI commands
+setup1 = system1.GetContainer(ComponentName="Setup")
+setup1.Edit()
+
+# 6. Initialize and Solve the Flow
+# These SendCommand lines pass raw text instructions directly into the Fluent solver
+# 1. Initialize the flow
+setup1.SendCommand(Command='/solve/initialize/hybrid-initialization')
+
+# 2. Disable the Fluent overwrite prompt to prevent the TUI from hanging
+setup1.SendCommand(Command='/file/confirm-overwrite no')
+
+# 3. Execute the calculation
+setup1.SendCommand(Command='/solve/iterate 500')
+
+# 4. Force explicit export of the final aerodynamic data 
+setup1.SendCommand(Command='''/report/forces/wall-forces yes wing_wall () "<<OUTPUT_CSV_PATH>>"''')
+# 7. Export the Aerodynamic Data
+# This TUI command extracts the wall forces on the named selection 'wing_wall'
+# and writes them to the placeholder export path injected by your master script
+#setup1.SendCommand(Command='''/report/forces/wall-forces yes wing_wall , "<<OUTPUT_CSV_PATH>>"''')
+
+# 8. Close the Setup container cleanly
+setup1.Exit()
+Save(FilePath="<<OUTPUT_WBPJ_PATH>>",Overwrite=True)
