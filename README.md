@@ -15,7 +15,37 @@ This project has been developed as dataset-generation part of a machine learning
 
 ## Project Structure
 ```bash
-├── └── │
 ML_Aero/
-├──aerodynamic_dataset/
+├── 3.txt
+├── README.md
+├── generate_X.py
+├── cad_script.py
+├── master.py
+└── aerodynamic_dataset/
+    ├── lhs_master_log.csv
+    └── template1.wbjn
 ```
+## Setup
+### Requirements
+- Operating System: Windows 11/10 (64-bit)
+- CAD software: Autodesk Fusion
+- CFD software: ANSYS Workbench 18.2 (DesignModeler, ANSYS Meshing, Fluent)
+- Python 3 libraries:
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+
+#### !! MAKE SURE Autodesk Fusion, ANSYS Workbench 18.2 are INSTALLED in YOUR DEVICE to run the pipeline !!
+- clone the repo in the home directory of your machine
+```bash
+git clone https://github.com/mavp309/ML_Aero
+```
+- open 3.txt and download 3.wbpz from the given link, move it inside the project directory.
+- if you wish to skip the X generation part, you may still run the pipeline on already existing 5000 points in aerodynamics_dataset/lhs_master_log.csv file.
+- install all python requirements:
+```bash
+pip install numpy pandas scipy scikit-learn
+```
+If you want to generate X for new data points:
+- 
