@@ -7,7 +7,7 @@ This project has been developed as dataset-generation part of a machine learning
        3. Max thickness of the wing (t)
    - Aspect Ratio of the wing
    - Taper Ratio of the wing
-   - Twist Angle of the angle
+   - Twist Angle of the wing
    - Angle of attack
 2. Gathering all points in a CSV file, the pipeline proceeds to generate CAD models of each wing using features by each data point (.step format) using Autodesk Fusion.
 3. CFD is then performed on each wing using ANSYS FLUENT 18.2.
