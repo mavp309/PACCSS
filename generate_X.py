@@ -71,7 +71,7 @@ def export_json_for_fusion(row, run_id, output_dir):
 
 # execute
 if __name__ == "__main__":
-    output_directory = os.path.expanduser("~/aerodynamics_dataset")
+    output_directory = os.path.expanduser("~/ML_Aero/aerodynamics_dataset")
     os.makedirs(output_directory, exist_ok=True)
     
     total_iterations = 500  
