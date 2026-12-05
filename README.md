@@ -1,4 +1,4 @@
-# Pipeline for Automated CAD file Generation and CFD Simulation of a small family of wings
+# Pipeline for Automated CAD file Generation and CFD Simulation for a family of wings
 This project has been developed as dataset-generation part of a machine learning project, an attempt to make an ML model to predict coefficient of lift (C<sub>L</sub>) and coefficient of drag (C<sub>D</sub>) on a small regime of wings. This project does the following:
 1. Uses Latin Hypercube Sampling to generate features of data points (X), each data point describes a wing with following features:
    - NACA profile which encodes:
